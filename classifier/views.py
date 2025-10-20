@@ -9,6 +9,8 @@ from django.core.files.storage import default_storage
 from django.conf import settings
 from django.http import JsonResponse
 import json
+from rest_framework import viewsets
+from classifier.serializers import SingleRunSerializer
 
 from django.shortcuts import get_object_or_404
 
@@ -78,3 +80,7 @@ def file_uploader(request):
         })
 
     return JsonResponse({'success': False, 'error': 'No file uploaded'})
+
+class SingleRunViewSet(viewsets.ModelViewSet):
+    queryset = SingleRun.objects.all().order_by('-run_at')
+    serializer_class = SingleRunSerializer

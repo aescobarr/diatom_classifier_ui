@@ -51,6 +51,7 @@
         </div>
       </div>
         <div class="relative overflow-x-auto mt-16">
+            <!--
             <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 table-auto">
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                     <tr>
@@ -105,6 +106,22 @@
                     {% endfor %}
                 </tbody>
             </table>
+            -->
+            <div class="row">
+              <div class="col-sm-12">
+                <table id="runs" class="table table-striped table-bordered" style="width:100%" data-server-side="true" data-ajax="/api/singleruns/?format=datatables">
+                  <thead>
+                    <tr>
+                        <th data-data="run_at">Run at</th>
+                        <th data-data="classification_model">Classification model</th>
+                        <th data-data="data_file">Data file</th>
+                        <th data-data="results_file">Results file</th>
+                        <th data-data="results_summary">Results summary</th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+            </div>
         </div>
 
       <div id="modal_upload" class="relative" style="display:none;">
@@ -123,6 +140,13 @@
   <script>
       var _ajax_upload_url = "{% url 'ajax_upload' %}";
       var _ajax_classify = "{% url 'ajax_classify' %}";
+  </script>
+  <script src="//cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
+  <script src="//cdn.datatables.net/1.10.16/js/dataTables.bootstrap4.min.js"></script>
+  <script>
+      $(document).ready(function() {
+          $('#runs').DataTable();
+      });
   </script>
   <script type="module" src="{% static 'classifier/javascript/own/localstorage.js' %}"></script>
   <script type="module" src="{% static 'classifier/javascript/own/index.js' %}"></script>

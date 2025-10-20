@@ -11,6 +11,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     {% tailwind_css %}
     <link href="{% static 'classifier/javascript/node_modules/toastr/build/toastr.css' %}" rel="stylesheet"/>
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0/css/bootstrap.css">
+    <link rel="stylesheet" href="//cdn.datatables.net/1.10.16/css/dataTables.bootstrap4.min.css">
     {% block extra_css %}
     {% endblock %}
 </head>
@@ -99,8 +101,8 @@
 </div>
 
 </body>
-
-<script type="module" src="{% static 'classifier/javascript/node_modules/jquery/dist/jquery.min.js' %}"></script>
+<script src="//code.jquery.com/jquery-1.12.4.js"></script>
+<!--<script type="module" src="{% static 'classifier/javascript/node_modules/jquery/dist/jquery.min.js' %}"></script>-->
 <script type="module" src="{% static 'classifier/javascript/node_modules/toastr/build/toastr.min.js' %}"></script>
 <script type="module" src="{% static 'classifier/javascript/own/interface.js' %}"></script>
 {% block extra_js %}
